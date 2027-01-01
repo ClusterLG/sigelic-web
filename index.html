@@ -6,7 +6,7 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
     <title>Acceso | SICCP - Sistema Integral de Contratación</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2b4c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='bold' fill='%2338bdf8'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="assets/logo-siccp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         :root {
@@ -51,19 +51,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
-        .logo-wrap img.logo-fund {
-            height: 62px;
-            width: auto;
+        .logo-wrap img.logo-siccp {
+            width: 148px;
+            height: auto;
             object-fit: contain;
-        }
-        .logo-wrap img.logo-banner {
-            max-height: 46px;
-            max-width: 210px;
-            width: auto;
-            object-fit: contain;
+            filter: drop-shadow(0 6px 14px rgba(15, 43, 76, 0.16));
         }
         .system-badge {
             display: inline-block;
@@ -195,8 +189,7 @@
     <main class="login-card" role="main">
         <div class="login-header">
             <div class="logo-wrap">
-                <img id="logo-fundacion" class="logo-fund" alt="Logo Institucional" style="display: none;">
-                <img id="logo-banner" class="logo-banner" alt="Banner Institucional" style="display: none;">
+                <img src="assets/logo-siccp.png" class="logo-siccp" alt="Logo Oficial SICCP">
             </div>
             <div class="system-badge">SICCP Web</div>
             <h1>Sistema Integral de Contratación Por Consulta de Precios</h1>
@@ -257,25 +250,12 @@
         </div>
     </main>
 
-    <script src="assets/logos_base64.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
     <script src="js/config.js"></script>
     <script src="js/auth.js"></script>
     <script>
         (function () {
             "use strict";
-
-            // Cargar logos institucionales locales
-            const imgFund = document.getElementById("logo-fundacion");
-            const imgBanner = document.getElementById("logo-banner");
-            if (typeof LOGO_FUNDACION_B64 !== "undefined" && LOGO_FUNDACION_B64) {
-                imgFund.src = LOGO_FUNDACION_B64;
-                imgFund.style.display = "block";
-            }
-            if (typeof LOGO_BANNER_B64 !== "undefined" && LOGO_BANNER_B64) {
-                imgBanner.src = LOGO_BANNER_B64;
-                imgBanner.style.display = "block";
-            }
 
             // Si ya tiene sesión activa, redirigir
             if (window.sigelicAuth) {
