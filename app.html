@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Integral de Contratación Por Consulta de Precios | Dirección de Administración y Finanzas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css?v=5.8">
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="header-badge">SICCP v2.0</div>
+                <div class="header-title">
+                    <h1>Sistema Integral de Contratación Por Consulta de Precios</h1>
+                    <p>Dirección General de Administración y Finanzas &bull; Lcdo. Carlos Bastidas &bull; Fundación "Dr. Carlos Escarrá Malavé"</p>
+                </div>
+                <div class="header-caso-pill" id="header-caso-pill" title="Caso actualmente en edición">
+                    <i class="fas fa-folder-open"></i>
+                    <span id="header-nombre-caso">Caso 007-2026</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" id="btn-abrir-casos" class="btn btn-outline" title="Ver, importar o cargar casos guardados en formato JSON">
+                    <i class="fas fa-folder"></i>
+                    <span>Casos Guardados</span>
+                </button>
+                <button type="button" id="btn-guardar-caso" class="btn btn-success" title="Descargar caso en formato JSON y registrar copia de respaldo">
+                    <i class="fas fa-save"></i>
+                    <span>Guardar Caso</span>
+                </button>
+                <button type="button" id="btn-new-licitacion" class="btn btn-outline" title="Iniciar un nuevo proceso de licitación en blanco">
+                    <i class="fas fa-file-plus"></i>
+                    <span>Nueva Licitación</span>
+                </button>
+                <button type="button" id="btn-reset-default" class="btn btn-outline" title="Restaurar datos oficiales del caso de referencia (Requisición 007-2026)">
+                    <i class="fas fa-history"></i>
+                    <span>Caso Referencia</span>
+                </button>
+                <a href="admin.html" id="btn-admin-panel" class="btn btn-outline" style="display: none; text-decoration: none;" title="Abrir Panel de Superusuario">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin</span>
+                </a>
+                <button type="button" id="btn-logout" class="btn btn-outline" title="Cerrar sesión de forma segura">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span id="header-user-label">Salir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="main-layout">
+        
+        <!-- Sidebar con los 10 Pasos Legales y Financieros -->
+        <aside class="sidebar-steps">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-tasks"></i> Flujo de Contratación</h3>
+                <p>10 Fases Oficiales (Word &bull; Excel)</p>
+            </div>
+            <ul class="step-list" id="step-list">
+                <!-- Se llena dinámicamente con app.js -->
+            </ul>
+            <div class="sidebar-footer">
+                <small><i class="fas fa-balance-scale"></i> Ley de Contrataciones Públicas (G.O. 6.152)</small>
+            </div>
+        </aside>
+
+        <!-- Área de Trabajo Dividida: Formulario + Hoja de Previsualización Oficial -->
+        <main class="workspace">
+            
+            <!-- Panel Izquierdo: Formulario de Entrada y Configuración -->
+            <section class="editor-panel">
+                <div class="editor-header">
+                    <div class="editor-step-info">
+                        <span class="step-badge" id="current-step-badge">Paso 1 de 10</span>
+                        <h2 id="current-step-title">1. Requisición de Bienes o Servicios</h2>
+                    </div>
+                </div>
+
+                <div class="editor-body" id="step-form-container">
+                    <!-- Formulario dinámico inyectado por app.js -->
+                </div>
+
+                <div class="editor-footer">
+                    <button type="button" id="btn-prev-step" class="btn btn-outline" style="color: #334155; border-color: #cbd5e1;">
+                        <i class="fas fa-arrow-left"></i> <span>Anterior</span>
+                    </button>
+                    <button type="button" id="btn-next-step" class="btn btn-primary">
+                        <span>Siguiente</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Hoja Documental en Tiempo Real -->
+            <section class="preview-panel">
+                <div class="preview-toolbar">
+                    <div class="preview-title">
+                        <i class="fas fa-eye"></i> <span>Vista Previa del Documento Oficial</span>
+                    </div>
+                </div>
+
+                <div class="preview-viewport">
+                    <div class="document-page portrait" id="preview-sheet">
+                        <div id="doc-preview-content">
+                            <!-- Contenido del documento renderizado en tiempo real -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer Global del Sistema -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-dev">
+                    <i class="fas fa-code-branch footer-icon"></i>
+                    <span>Desarrollo realizado por <strong>Leonardo Morales</strong> bajo su emprendimiento <strong class="brand-highlight">Cluster_LG</strong>.</span>
+                </div>
+                <div class="footer-support">
+                    <span>¿Tiene algún problema o requiere soporte?</span>
+                    <a href="https://wa.me/584129031966" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-btn" title="Contactar por WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp: 04129031966</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>&copy; 2026 Sistema Integral de Contratación Por Consulta de Precios &bull; Fundación "Dr. Carlos Escarrá Malavé" &bull; Desarrollado por Leonardo Morales (Cluster_LG)</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Guardar Caso -->
+    <div class="modal-overlay" id="modal-guardar-caso">
+        <div class="modal-content modal-custom-size" style="max-width: 540px; text-align: left;">
+            <div class="modal-header-custom" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px;">
+                <h3 style="margin: 0; color: var(--primary); font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-save" style="color: #10b981;"></i> Guardar Caso de Contratación
+                </h3>
+                <button type="button" class="btn-close-modal" id="btn-cerrar-modal-guardar" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body-custom">
+                <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 14px;">
+                    El caso se almacenará dentro de su propia subcarpeta en el directorio <code>casos/</code> del proyecto, incluyendo todos los renglones, partidas, cotizaciones y documentos.
+                </p>
+
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 4px;">
+                        <i class="fas fa-folder"></i> Nombre de la Carpeta del Caso:
+                    </label>
+                    <input type="text" id="input-guardar-carpeta" class="form-control" placeholder="Ej: REQ_007-2026_ADQUISICION_DE_VIVERES" style="font-weight: 600;">
+                    <small style="color: #64748b; font-size: 0.72rem; display: block; margin-top: 3px;">
+                        Ubicación física: <code>casos/<span id="preview-nombre-carpeta">...</span>/caso.json</code>
+                    </small>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.8rem;">
+                    <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 6px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px;">
+                        <i class="fas fa-info-circle"></i> Resumen de Datos a Guardar
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; color: #334155;">
+                        <div><strong>Requisición N°:</strong> <span id="resumen-guardar-req">-</span></div>
+                        <div><strong>Fecha:</strong> <span id="resumen-guardar-fecha">-</span></div>
+                        <div style="grid-column: span 2;"><strong>Objeto:</strong> <span id="resumen-guardar-objeto">-</span></div>
+                        <div><strong>Renglones:</strong> <span id="resumen-guardar-renglones">-</span></div>
+                        <div><strong>Monto Presupuesto:</strong> <span id="resumen-guardar-monto" style="font-weight: 700; color: #10b981;">-</span></div>
+                    </div>
+                </div>
+
+                <div id="guardar-alerta-existente" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; font-size: 0.78rem; color: #92400e;">
+                    <i class="fas fa-exclamation-triangle"></i> Esta carpeta ya existe en <code>casos/</code>. Al guardar se actualizará la información existente.
+                </div>
+            </div>
+
+            <div class="modal-footer-custom" style="display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+                <button type="button" id="btn-cancelar-guardar" class="btn btn-outline" style="color: #64748b; border-color: #cbd5e1;">Cancelar</button>
+                <button type="button" id="btn-confirmar-guardar" class="btn btn-success">
+                    <i class="fas fa-save"></i> Guardar en Carpeta casos/
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Explorar y Cargar Casos -->
+    <div class="modal-overlay" id="modal-casos">
+        <div class="modal-content modal-custom-size" style="max-width: 780px; text-align: left; max-height: 85vh; display: flex; flex-direction: column;">
+            <div class="modal-header-custom" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px;">
+                <div>
+                    <h3 style="margin: 0; color: var(--primary); font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-folder-open" style="color: #3b82f6;"></i> Casos de Contratación Guardados
+                    </h3>
+                    <p style="margin: 2px 0 0 0; font-size: 0.78rem; color: #64748b;">
+                        Casos almacenados localmente y respaldados en formato <code>.json</code>.
+                    </p>
+                </div>
+                <button type="button" class="btn-close-modal" id="btn-cerrar-modal-casos" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Barra de búsqueda y acciones -->
+            <div style="display: flex; gap: 10px; margin-bottom: 12px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 220px; position: relative;">
+                    <i class="fas fa-search" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.85rem;"></i>
+                    <input type="text" id="input-buscar-caso" class="form-control" placeholder="Buscar por N° Requisición u Objeto..." style="padding-left: 30px; font-size: 0.82rem;">
+                </div>
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" id="btn-refrescar-casos" class="btn btn-sm btn-outline" title="Refrescar lista de casos" style="color: #475569; border-color: #cbd5e1;">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                    <button type="button" id="btn-trigger-importar" class="btn btn-sm btn-outline" style="color: var(--primary); border-color: #cbd5e1;" title="Importar caso desde archivo .json externo">
+                        <i class="fas fa-file-import"></i> Importar JSON
+                    </button>
+                    <input type="file" id="input-importar-caso" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Lista de casos con scroll -->
+            <div id="lista-casos-container" style="flex: 1 1 auto; overflow-y: auto; max-height: 440px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #f8fafc;">
+                <!-- Se llena dinámicamente con JS -->
+                <div style="text-align: center; padding: 30px; color: #64748b;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 8px; font-size: 0.85rem;">Cargando lista de casos...</p>
+                </div>
+            </div>
+
+            <div class="modal-footer-custom" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; font-size: 0.78rem; color: #64748b;">
+                <span><i class="fas fa-cloud-upload-alt"></i> Almacenamiento: <strong>JSON en su dispositivo + respaldo seguro</strong></span>
+                <button type="button" id="btn-cerrar-casos-footer" class="btn btn-outline" style="color: #64748b; border-color: #cbd5e1;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Alertas Flotantes (Toasts) -->
+    <div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
+
+    <!-- Modal de Progreso para Descarga ZIP -->
+    <div class="modal-overlay" id="zip-modal">
+        <div class="modal-content">
+            <div class="modal-icon mb-3">
+                <i class="fas fa-file-archive fa-3x" style="color: #0284c7;"></i>
+            </div>
+            <h3 style="margin: 12px 0 6px 0; color: var(--primary);">Generando Expediente Oficial Completo</h3>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px;">Generando los 10 documentos en formato PDF (1 hoja carta exacta) y en sus formatos originales (Excel y Word)...</p>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="zip-progress-fill"></div>
+            </div>
+            
+            <div class="status-text font-bold" id="zip-status-text" style="font-size: 0.82rem; font-weight: 700; color: var(--primary);">Iniciando proceso...</div>
+        </div>
+    </div>
+
+    <!-- Protección de sesión antes de mostrar la herramienta -->
+    <div id="auth-guard-overlay" style="position: fixed; inset: 0; background: #0f2b4c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 9999; font-family: system-ui, sans-serif;">
+        <i class="fas fa-shield-alt fa-2x fa-pulse" style="color: #38bdf8;"></i>
+        <p style="font-size: 0.95rem; letter-spacing: 0.02em;">Verificando sesión...</p>
+    </div>
+
+    <!-- Librerías y Scripts del Sistema -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="assets/jszip.min.js"></script>
+    <script src="assets/html2pdf.bundle.min.js"></script>
+    <script src="assets/xlsx.full.min.js"></script>
+    <script src="assets/logos_base64.js"></script>
+    <script src="js/number_to_words.js?v=6.1"></script>
+    <script src="js/data_state.js?v=6.2"></script>
+    <script src="js/excel_exporter.js?v=6.1"></script>
+    <script src="js/doc_templates.js?v=6.1"></script>
+    <script src="js/exporter.js?v=6.2"></script>
+    <script src="js/app.js?v=6.1"></script>
+    <script>
+        (async function () {
+            const authInfo = await window.sigelicAuth.requireSession();
+            if (!authInfo) return;
+            const overlay = document.getElementById("auth-guard-overlay");
+            if (overlay) overlay.remove();
+
+            const userLabel = document.getElementById("header-user-label");
+            if (userLabel && authInfo.profile) {
+                userLabel.textContent = authInfo.profile.username;
+            }
+            const adminBtn = document.getElementById("btn-admin-panel");
+            if (adminBtn && authInfo.profile.role === "superadmin") {
+                adminBtn.style.display = "inline-flex";
+            }
+            const logoutBtn = document.getElementById("btn-logout");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", () => window.sigelicAuth.logout());
+            }
+        })();
+    </script>
+</body>
+</html>

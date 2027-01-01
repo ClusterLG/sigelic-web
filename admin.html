@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Panel de Superusuario | SICCP Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        :root {
+            --primary: #0f2b4c;
+            --primary-2: #1c4472;
+            --accent: #0284c7;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --ok: #15803d;
+            --ok-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --warn: #b45309;
+            --warn-bg: #fef3c7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .topbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 16px rgba(15, 43, 76, 0.25);
+        }
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar-brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 6px;
+            background: #fff;
+            padding: 2px;
+        }
+        .topbar-brand h1 { font-size: 1.08rem; font-weight: 700; }
+        .topbar-brand p { font-size: 0.76rem; color: #cbd5e1; }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+        .btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-success { background: #16a34a; color: #fff; }
+        .btn-danger { background: #dc2626; color: #fff; }
+        .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+        .container { max-width: 1280px; margin: 22px auto; padding: 0 20px 40px 20px; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: #e0f2fe;
+            color: var(--accent);
+        }
+        .kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+        .kpi-label { font-size: 0.78rem; color: var(--muted); }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+        .panel {
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .panel.active { display: block; }
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .panel-head h2 { font-size: 1.02rem; color: var(--primary); }
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .filters select, .filters input {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            background: #f8fafc;
+        }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        tr:last-child td { border-bottom: none; }
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+        .badge-ok { background: var(--ok-bg); color: var(--ok); }
+        .badge-danger { background: var(--danger-bg); color: var(--danger); }
+        .badge-admin { background: #e0e7ff; color: #3730a3; }
+        .badge-user { background: #f1f5f9; color: #475569; }
+        .badge-warn { background: var(--warn-bg); color: var(--warn); }
+        .badge-info { background: #e0f2fe; color: #0369a1; }
+        .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+        .empty-state { text-align: center; padding: 30px; color: var(--muted); font-size: 0.88rem; }
+
+        /* Modals */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #fff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            padding: 22px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .modal-box.wide { max-width: 780px; }
+        .modal-box h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.05rem; }
+        .form-field { margin-bottom: 12px; }
+        .form-field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; }
+        .form-field input, .form-field select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+        pre.json-preview {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 14px;
+            border-radius: 8px;
+            max-height: 420px;
+            overflow: auto;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 3000;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+            display: none;
+        }
+        .toast.show { display: block; }
+        .toast.err { background: #b91c1c; }
+    </style>
+</head>
+<body>
+    <div id="auth-guard-overlay" style="position: fixed; inset: 0; background: #0f2b4c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 9999;">
+        <i class="fas fa-user-shield fa-2x fa-pulse" style="color: #38bdf8;"></i>
+        <p>Verificando privilegios de superusuario...</p>
+    </div>
+
+    <header class="topbar">
+        <div class="topbar-brand">
+            <img id="topbar-logo" alt="Logo" style="display: none;">
+            <div>
+                <h1>Panel de Control — Superusuario</h1>
+                <p id="admin-subtitle">SICCP Web &bull; Gestión de Usuarios, Accesos y Copias JSON</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button type="button" id="btn-refresh-all" class="btn btn-light"><i class="fas fa-sync-alt"></i> Actualizar</button>
+            <a href="app.html" class="btn btn-primary"><i class="fas fa-tools"></i> Ir a la Herramienta</a>
+            <button type="button" id="btn-logout" class="btn btn-light"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                <div>
+                    <div class="kpi-val" id="kpi-users">0</div>
+                    <div class="kpi-label">Usuarios activos / totales</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: #dcfce7; color: #15803d;"><i class="fas fa-sign-in-alt"></i></div>
+                <div>
+                    <div class="kpi-val" id="kpi-logins">0</div>
+                    <div class="kpi-label">Inicios de sesión registrados</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: #fef3c7; color: #b45309;"><i class="fas fa-file-code"></i></div>
+                <div>
+                    <div class="kpi-val" id="kpi-cases">0</div>
+                    <div class="kpi-label">Casos JSON respaldados</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: #e0e7ff; color: #3730a3;"><i class="fas fa-clock"></i></div>
+                <div>
+                    <div class="kpi-val" id="kpi-last-login" style="font-size: 0.96rem;">—</div>
+                    <div class="kpi-label">Último inicio de sesión</div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="panel-users"><i class="fas fa-users-cog"></i> Usuarios y Accesos</button>
+            <button type="button" class="tab-btn" data-tab="panel-logs"><i class="fas fa-history"></i> Registro de Acceso y Uso</button>
+            <button type="button" class="tab-btn" data-tab="panel-cases"><i class="fas fa-database"></i> Copias JSON Guardadas</button>
+        </nav>
+
+        <!-- Tab 1: Usuarios -->
+        <section id="panel-users" class="panel active">
+            <div class="panel-head">
+                <h2>Control de Usuarios</h2>
+                <button type="button" id="btn-open-create-user" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Nuevo Usuario</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Nombre Completo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Accesos</th>
+                            <th>Último Acceso</th>
+                            <th>Casos JSON</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-users">
+                        <tr><td colspan="8" class="empty-state">Cargando usuarios...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tab 2: Logs -->
+        <section id="panel-logs" class="panel">
+            <div class="panel-head">
+                <h2>Registro de Inicio de Sesión y Uso</h2>
+                <div class="filters">
+                    <select id="filter-log-user"><option value="">Todos los usuarios</option></select>
+                    <select id="filter-log-event">
+                        <option value="">Todos los eventos</option>
+                        <option value="login">Inicio de sesión</option>
+                        <option value="save_json">Guardado JSON</option>
+                        <option value="logout">Cierre de sesión</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha y Hora</th>
+                            <th>Usuario</th>
+                            <th>Evento</th>
+                            <th>Navegador / Dispositivo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-logs">
+                        <tr><td colspan="4" class="empty-state">Cargando registros...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tab 3: Copias JSON -->
+        <section id="panel-cases" class="panel">
+            <div class="panel-head">
+                <h2>Copias de Casos JSON Guardados por Usuario</h2>
+                <div class="filters">
+                    <select id="filter-case-user"><option value="">Todos los usuarios</option></select>
+                    <input type="text" id="filter-case-search" placeholder="Buscar por código u objeto...">
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha Guardado</th>
+                            <th>Usuario</th>
+                            <th>N° Requisición</th>
+                            <th>Objeto / Título</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-cases">
+                        <tr><td colspan="5" class="empty-state">Cargando casos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Cambiar Clave -->
+    <div id="modal-pwd" class="modal-backdrop">
+        <div class="modal-box">
+            <h3><i class="fas fa-key"></i> Cambiar Contraseña</h3>
+            <p id="modal-pwd-user" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;"></p>
+            <div class="form-field">
+                <label for="input-new-pwd">Nueva contraseña (mínimo 8 caracteres)</label>
+                <input type="password" id="input-new-pwd" maxlength="72" placeholder="Nueva contraseña">
+            </div>
+            <div class="form-field">
+                <label for="input-new-pwd-2">Confirmar nueva contraseña</label>
+                <input type="password" id="input-new-pwd-2" maxlength="72" placeholder="Repetir contraseña">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close-modal="modal-pwd">Cancelar</button>
+                <button type="button" id="btn-confirm-pwd" class="btn btn-primary">Guardar Clave</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Usuario -->
+    <div id="modal-create" class="modal-backdrop">
+        <div class="modal-box">
+            <h3><i class="fas fa-user-plus"></i> Crear Nuevo Usuario</h3>
+            <div class="form-field">
+                <label for="new-username">Usuario (solo minúsculas, números, punto o guion)</label>
+                <input type="text" id="new-username" maxlength="40" placeholder="ej. maria.perez">
+            </div>
+            <div class="form-field">
+                <label for="new-fullname">Nombre Completo</label>
+                <input type="text" id="new-fullname" maxlength="100" placeholder="Nombre y apellido">
+            </div>
+            <div class="form-field">
+                <label for="new-role">Rol</label>
+                <select id="new-role">
+                    <option value="user">Usuario estándar</option>
+                    <option value="superadmin">Superusuario</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="new-password">Contraseña (mínimo 8 caracteres)</label>
+                <input type="password" id="new-password" maxlength="72" placeholder="Contraseña segura">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close-modal="modal-create">Cancelar</button>
+                <button type="button" id="btn-confirm-create" class="btn btn-success">Crear Usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver JSON -->
+    <div id="modal-json" class="modal-backdrop">
+        <div class="modal-box wide">
+            <h3 id="modal-json-title"><i class="fas fa-file-code"></i> Vista Previa JSON</h3>
+            <pre id="modal-json-content" class="json-preview"></pre>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close-modal="modal-json">Cerrar</button>
+                <button type="button" id="btn-modal-download-json" class="btn btn-primary"><i class="fas fa-download"></i> Descargar JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="assets/logos_base64.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        (async function () {
+            "use strict";
+
+            const authInfo = await window.sigelicAuth.requireSession({ requireSuperadmin: true });
+            if (!authInfo) return;
+            document.getElementById("auth-guard-overlay").remove();
+
+            const sb = window.sigelicAuth.client;
+            const logo = document.getElementById("topbar-logo");
+            if (typeof LOGO_FUNDACION_B64 !== "undefined" && LOGO_FUNDACION_B64) {
+                logo.src = LOGO_FUNDACION_B64;
+                logo.style.display = "block";
+            }
+            document.getElementById("admin-subtitle").textContent =
+                `Sesión activa: ${authInfo.profile.full_name} (${authInfo.profile.username})`;
+
+            let state = { profiles: [], logs: [], cases: [] };
+            let targetPwdUser = null;
+            let activePreviewCase = null;
+
+            function toast(msg, isError = false) {
+                const el = document.getElementById("toast");
+                el.textContent = msg;
+                el.className = isError ? "toast show err" : "toast show";
+                setTimeout(() => { el.className = "toast"; }, 3400);
+            }
+
+            function fmtDate(iso) {
+                if (!iso) return "—";
+                try {
+                    return new Date(iso).toLocaleString("es-VE", {
+                        year: "numeric", month: "2-digit", day: "2-digit",
+                        hour: "2-digit", minute: "2-digit", second: "2-digit"
+                    });
+                } catch {
+                    return iso;
+                }
+            }
+
+            function clearEl(el) {
+                while (el.firstChild) el.removeChild(el.firstChild);
+            }
+
+            function tdText(text, cls = "") {
+                const td = document.createElement("td");
+                td.textContent = text;
+                if (cls) td.className = cls;
+                return td;
+            }
+
+            function makeBadge(text, cls) {
+                const sp = document.createElement("span");
+                sp.className = `badge ${cls}`;
+                sp.textContent = text;
+                return sp;
+            }
+
+            async function callAdminEdge(payload) {
+                const { data: sessData } = await sb.auth.getSession();
+                const token = sessData?.session?.access_token;
+                if (!token) throw new Error("Sesión expirada.");
+
+                const resp = await fetch(`${window.SIGELIC_CONFIG.SUPABASE_URL}/functions/v1/admin-users`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`,
+                        "apikey": window.SIGELIC_CONFIG.SUPABASE_PUBLISHABLE_KEY
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const json = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    throw new Error(json.error || `Error HTTP ${resp.status}`);
+                }
+                return json;
+            }
+
+            function downloadCaseJson(caseRow) {
+                const jsonStr = JSON.stringify(caseRow.case_json, null, 2);
+                const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                const userSlug = (caseRow.username || "usuario").replace(/[^a-zA-Z0-9_-]/g, "_");
+                const codeSlug = (caseRow.case_code || "caso").replace(/[^a-zA-Z0-9_-]/g, "_");
+                a.href = url;
+                a.download = `${userSlug}_${codeSlug}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            async function loadAllData() {
+                const [profRes, logRes, caseRes] = await Promise.all([
+                    sb.from("profiles").select("id, username, full_name, role, is_active, created_at").order("created_at", { ascending: true }),
+                    sb.from("login_logs").select("id, user_id, username, event_type, logged_at, user_agent").order("logged_at", { ascending: false }).limit(500),
+                    sb.from("saved_cases").select("id, user_id, case_code, case_title, case_json, saved_at").order("saved_at", { ascending: false }).limit(500)
+                ]);
+
+                if (profRes.error) { toast(profRes.error.message, true); return; }
+                state.profiles = profRes.data || [];
+                state.logs = logRes.data || [];
+                state.cases = caseRes.data || [];
+
+                const userMap = new Map(state.profiles.map(p => [p.id, p]));
+                state.cases.forEach(c => {
+                    const p = userMap.get(c.user_id);
+                    c.username = p ? p.username : "desconocido";
+                });
+
+                renderKpis();
+                populateFilters();
+                renderUsers();
+                renderLogs();
+                renderCases();
+            }
+
+            function renderKpis() {
+                const activeCount = state.profiles.filter(p => p.is_active).length;
+                document.getElementById("kpi-users").textContent = `${activeCount} / ${state.profiles.length}`;
+                const logins = state.logs.filter(l => l.event_type === "login");
+                document.getElementById("kpi-logins").textContent = String(logins.length);
+                document.getElementById("kpi-cases").textContent = String(state.cases.length);
+                document.getElementById("kpi-last-login").textContent = logins.length ? fmtDate(logins[0].logged_at) : "—";
+            }
+
+            function populateFilters() {
+                ["filter-log-user", "filter-case-user"].forEach(id => {
+                    const sel = document.getElementById(id);
+                    const prev = sel.value;
+                    clearEl(sel);
+                    const allOpt = document.createElement("option");
+                    allOpt.value = "";
+                    allOpt.textContent = "Todos los usuarios";
+                    sel.appendChild(allOpt);
+                    state.profiles.forEach(p => {
+                        const opt = document.createElement("option");
+                        opt.value = p.id;
+                        opt.textContent = `${p.full_name} (${p.username})`;
+                        sel.appendChild(opt);
+                    });
+                    sel.value = prev;
+                });
+            }
+
+            function renderUsers() {
+                const tbody = document.getElementById("tbody-users");
+                clearEl(tbody);
+                if (!state.profiles.length) {
+                    const tr = document.createElement("tr");
+                    const td = tdText("No hay usuarios registrados.", "empty-state");
+                    td.colSpan = 8;
+                    tr.appendChild(td);
+                    tbody.appendChild(tr);
+                    return;
+                }
+
+                state.profiles.forEach(p => {
+                    const userLogins = state.logs.filter(l => l.user_id === p.id && l.event_type === "login");
+                    const userCases = state.cases.filter(c => c.user_id === p.id);
+                    const lastLogin = userLogins.length ? fmtDate(userLogins[0].logged_at) : "Nunca";
+
+                    const tr = document.createElement("tr");
+                    tr.appendChild(tdText(p.username));
+                    tr.appendChild(tdText(p.full_name));
+
+                    const roleTd = document.createElement("td");
+                    roleTd.appendChild(makeBadge(p.role === "superadmin" ? "Superusuario" : "Usuario", p.role === "superadmin" ? "badge-admin" : "badge-user"));
+                    tr.appendChild(roleTd);
+
+                    const statusTd = document.createElement("td");
+                    statusTd.appendChild(makeBadge(p.is_active ? "Activo" : "Restringido", p.is_active ? "badge-ok" : "badge-danger"));
+                    tr.appendChild(statusTd);
+
+                    tr.appendChild(tdText(String(userLogins.length)));
+                    tr.appendChild(tdText(lastLogin));
+                    tr.appendChild(tdText(String(userCases.length)));
+
+                    const actTd = document.createElement("td");
+                    actTd.className = "actions-cell";
+
+                    const btnPwd = document.createElement("button");
+                    btnPwd.type = "button";
+                    btnPwd.className = "btn btn-outline btn-sm";
+                    btnPwd.textContent = "Cambiar clave";
+                    btnPwd.addEventListener("click", () => {
+                        targetPwdUser = p;
+                        document.getElementById("modal-pwd-user").textContent = `Usuario: ${p.full_name} (${p.username})`;
+                        document.getElementById("input-new-pwd").value = "";
+                        document.getElementById("input-new-pwd-2").value = "";
+                        document.getElementById("modal-pwd").classList.add("open");
+                    });
+                    actTd.appendChild(btnPwd);
+
+                    if (p.id !== authInfo.profile.id) {
+                        const btnToggle = document.createElement("button");
+                        btnToggle.type = "button";
+                        btnToggle.className = p.is_active ? "btn btn-danger btn-sm" : "btn btn-success btn-sm";
+                        btnToggle.textContent = p.is_active ? "Restringir" : "Permitir";
+                        btnToggle.addEventListener("click", async () => {
+                            btnToggle.disabled = true;
+                            try {
+                                await callAdminEdge({
+                                    action: "toggle_active",
+                                    user_id: p.id,
+                                    is_active: !p.is_active
+                                });
+                                toast(p.is_active ? `Acceso restringido para ${p.username}` : `Acceso habilitado para ${p.username}`);
+                                await loadAllData();
+                            } catch (err) {
+                                toast(err.message, true);
+                                btnToggle.disabled = false;
+                            }
+                        });
+                        actTd.appendChild(btnToggle);
+                    }
+
+                    tr.appendChild(actTd);
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function renderLogs() {
+                const tbody = document.getElementById("tbody-logs");
+                clearEl(tbody);
+                const userFilter = document.getElementById("filter-log-user").value;
+                const eventFilter = document.getElementById("filter-log-event").value;
+
+                const filtered = state.logs.filter(l =>
+                    (!userFilter || l.user_id === userFilter) &&
+                    (!eventFilter || l.event_type === eventFilter)
+                );
+
+                if (!filtered.length) {
+                    const tr = document.createElement("tr");
+                    const td = tdText("No hay registros que coincidan.", "empty-state");
+                    td.colSpan = 4;
+                    tr.appendChild(td);
+                    tbody.appendChild(tr);
+                    return;
+                }
+
+                filtered.forEach(l => {
+                    const tr = document.createElement("tr");
+                    tr.appendChild(tdText(fmtDate(l.logged_at)));
+                    tr.appendChild(tdText(l.username));
+
+                    const evTd = document.createElement("td");
+                    if (l.event_type === "login") evTd.appendChild(makeBadge("Inicio de sesión", "badge-ok"));
+                    else if (l.event_type === "save_json") evTd.appendChild(makeBadge("Guardado JSON", "badge-info"));
+                    else evTd.appendChild(makeBadge("Cierre de sesión", "badge-warn"));
+                    tr.appendChild(evTd);
+
+                    tr.appendChild(tdText(l.user_agent || "—"));
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function renderCases() {
+                const tbody = document.getElementById("tbody-cases");
+                clearEl(tbody);
+                const userFilter = document.getElementById("filter-case-user").value;
+                const search = document.getElementById("filter-case-search").value.trim().toLowerCase();
+
+                const filtered = state.cases.filter(c => {
+                    if (userFilter && c.user_id !== userFilter) return false;
+                    if (search) {
+                        const hay = `${c.case_code || ""} ${c.case_title || ""} ${c.username || ""}`.toLowerCase();
+                        return hay.includes(search);
+                    }
+                    return true;
+                });
+
+                if (!filtered.length) {
+                    const tr = document.createElement("tr");
+                    const td = tdText("Aún no hay casos JSON respaldados.", "empty-state");
+                    td.colSpan = 5;
+                    tr.appendChild(td);
+                    tbody.appendChild(tr);
+                    return;
+                }
+
+                filtered.forEach(c => {
+                    const tr = document.createElement("tr");
+                    tr.appendChild(tdText(fmtDate(c.saved_at)));
+                    tr.appendChild(tdText(c.username));
+                    tr.appendChild(tdText(c.case_code || "SIN-NUM"));
+                    tr.appendChild(tdText((c.case_title || "").slice(0, 120) || "Sin descripción"));
+
+                    const actTd = document.createElement("td");
+                    actTd.className = "actions-cell";
+
+                    const btnView = document.createElement("button");
+                    btnView.type = "button";
+                    btnView.className = "btn btn-outline btn-sm";
+                    btnView.textContent = "Ver JSON";
+                    btnView.addEventListener("click", () => {
+                        activePreviewCase = c;
+                        document.getElementById("modal-json-title").textContent = `Caso ${c.case_code} — ${c.username}`;
+                        document.getElementById("modal-json-content").textContent = JSON.stringify(c.case_json, null, 2);
+                        document.getElementById("modal-json").classList.add("open");
+                    });
+
+                    const btnDl = document.createElement("button");
+                    btnDl.type = "button";
+                    btnDl.className = "btn btn-primary btn-sm";
+                    btnDl.textContent = "Descargar";
+                    btnDl.addEventListener("click", () => downloadCaseJson(c));
+
+                    actTd.appendChild(btnView);
+                    actTd.appendChild(btnDl);
+                    tr.appendChild(actTd);
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // Tabs
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+                    btn.classList.add("active");
+                    document.getElementById(btn.dataset.tab).classList.add("active");
+                });
+            });
+
+            // Close modals
+            document.querySelectorAll("[data-close-modal]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.getElementById(btn.dataset.closeModal).classList.remove("open");
+                });
+            });
+
+            // Confirm password change
+            document.getElementById("btn-confirm-pwd").addEventListener("click", async () => {
+                if (!targetPwdUser) return;
+                const p1 = document.getElementById("input-new-pwd").value;
+                const p2 = document.getElementById("input-new-pwd-2").value;
+                if (p1 !== p2) { toast("Las contraseñas no coinciden.", true); return; }
+                const check = window.sigelicAuth.validatePassword(p1);
+                if (!check.ok || p1.length < 8) { toast(check.error || "Mínimo 8 caracteres.", true); return; }
+                try {
+                    await callAdminEdge({
+                        action: "change_password",
+                        user_id: targetPwdUser.id,
+                        new_password: p1
+                    });
+                    document.getElementById("modal-pwd").classList.remove("open");
+                    toast(`Contraseña actualizada para ${targetPwdUser.username}`);
+                } catch (err) {
+                    toast(err.message, true);
+                }
+            });
+
+            // Create user
+            document.getElementById("btn-open-create-user").addEventListener("click", () => {
+                document.getElementById("new-username").value = "";
+                document.getElementById("new-fullname").value = "";
+                document.getElementById("new-password").value = "";
+                document.getElementById("new-role").value = "user";
+                document.getElementById("modal-create").classList.add("open");
+            });
+
+            document.getElementById("new-username").addEventListener("input", function () {
+                this.value = window.sigelicAuth.sanitizeUsernameInput(this.value);
+            });
+
+            document.getElementById("btn-confirm-create").addEventListener("click", async () => {
+                const username = document.getElementById("new-username").value.trim().toLowerCase();
+                const fullName = document.getElementById("new-fullname").value.trim();
+                const role = document.getElementById("new-role").value;
+                const password = document.getElementById("new-password").value;
+                try {
+                    await callAdminEdge({ action: "create_user", username, full_name: fullName, role, password });
+                    document.getElementById("modal-create").classList.remove("open");
+                    toast(`Usuario ${username} creado correctamente.`);
+                    await loadAllData();
+                } catch (err) {
+                    toast(err.message, true);
+                }
+            });
+
+            document.getElementById("btn-modal-download-json").addEventListener("click", () => {
+                if (activePreviewCase) downloadCaseJson(activePreviewCase);
+            });
+
+            document.getElementById("filter-log-user").addEventListener("change", renderLogs);
+            document.getElementById("filter-log-event").addEventListener("change", renderLogs);
+            document.getElementById("filter-case-user").addEventListener("change", renderCases);
+            document.getElementById("filter-case-search").addEventListener("input", renderCases);
+            document.getElementById("btn-refresh-all").addEventListener("click", loadAllData);
+            document.getElementById("btn-logout").addEventListener("click", () => window.sigelicAuth.logout());
+
+            await loadAllData();
+        })();
+    </script>
+</body>
+</html>
+
