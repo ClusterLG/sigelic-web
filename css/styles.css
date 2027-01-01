@@ -57,84 +57,178 @@ body {
 
 
 
-/* Header Principal */
+/* Header Principal (Banner Institucional Tecnológico SICCP) */
 .app-header {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 70%, var(--primary-light) 100%);
-    color: #ffffff;
-    padding: 12px 24px;
-    box-shadow: var(--shadow-md);
     position: sticky;
     top: 0;
     z-index: 1000;
+    overflow: hidden;
+    color: #ffffff;
+    padding: 12px 24px 14px 24px;
+    background:
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.14) 0%, transparent 28%),
+        radial-gradient(circle at 12% 50%, rgba(30, 64, 175, 0.22) 0%, transparent 36%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='680' height='160' viewBox='0 0 680 160'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M360 140 L430 95 L510 112 L590 48 L675 72'/%3E%3Cpath d='M430 95 L465 32 L545 20 L590 48'/%3E%3Cpath d='M510 112 L560 145 L640 120 L675 72'/%3E%3Cpath d='M390 40 L465 32'/%3E%3Cpath d='M520 74 L605 74 L625 94 L680 94' stroke-opacity='0.24'/%3E%3Cpath d='M495 96 L565 96 L585 112 L680 112' stroke-opacity='0.18'/%3E%3C/g%3E%3Cg fill='%2338bdf8' fill-opacity='0.35'%3E%3Ccircle cx='430' cy='95' r='2.5'/%3E%3Ccircle cx='510' cy='112' r='2'/%3E%3Ccircle cx='590' cy='48' r='2.5'/%3E%3Ccircle cx='465' cy='32' r='2'/%3E%3Ccircle cx='545' cy='20' r='2'/%3E%3Ccircle cx='640' cy='120' r='2.5'/%3E%3C/g%3E%3C/svg%3E") right center / auto 100% no-repeat,
+        linear-gradient(95deg, #06182c 0%, #0a2540 46%, #0b2d4c 76%, #07192c 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 0 8px 26px rgba(2, 12, 27, 0.42);
 }
 
-
-
-
+.header-bg-tricolor {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(190px, 18vw);
+    height: 11px;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        #facc15 0%, #facc15 33.3%,
+        #1d4ed8 33.3%, #1d4ed8 66.6%,
+        #dc2626 66.6%, #dc2626 100%
+    );
+    opacity: 0.92;
+    mask-image: linear-gradient(90deg, transparent 0%, black 42%, black 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 42%, black 100%);
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.3));
+}
 
 .header-container {
+    position: relative;
+    z-index: 1;
     max-width: 1800px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
+}
+
+.header-logo {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.22));
+}
+
+.header-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.header-badge-row {
+    display: flex;
+    align-items: center;
+}
+
+.header-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 14px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f8dfa0;
+    background: linear-gradient(135deg, rgba(168, 127, 29, 0.35) 0%, rgba(212, 175, 55, 0.18) 100%);
+    border: 1.5px solid #e5b84b;
+    border-radius: 6px;
+    box-shadow: 0 0 14px rgba(229, 184, 75, 0.32), inset 0 0 8px rgba(255, 224, 130, 0.2);
+}
+
+.header-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
-
-
-
-
-.header-brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-
-
-
-
-.header-badge {
-    background: var(--secondary);
-    color: #000;
+.header-title-row h1 {
+    font-size: 1.42rem;
     font-weight: 800;
-    font-size: 0.75rem;
-    padding: 3px 8px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-
-
-
-
-.header-title h1 {
-    font-size: 1.25rem;
-    font-weight: 700;
     letter-spacing: -0.2px;
+    color: #ffffff;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-
-
-
-
-.header-title p {
-    font-size: 0.78rem;
+.header-subtitle {
+    font-size: 0.8rem;
     color: #cbd5e1;
+    letter-spacing: 0.1px;
+    margin-bottom: 4px;
 }
-
-
-
-
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
+}
+
+.app-header .header-actions .btn {
+    border-radius: 7px;
+    padding: 7px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.app-header .header-actions .btn-outline {
+    background: rgba(15, 43, 76, 0.62);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.42);
+    backdrop-filter: blur(4px);
+}
+
+.app-header .header-actions .btn-outline i {
+    color: #93c5fd;
+}
+
+.app-header .header-actions .btn-outline:hover {
+    background: rgba(30, 64, 110, 0.82);
+    border-color: rgba(147, 197, 253, 0.72);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.app-header .header-actions .btn-success {
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    color: #ffffff;
+    border: 1px solid rgba(134, 239, 172, 0.7);
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.48), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.app-header .header-actions .btn-success:hover {
+    background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+    box-shadow: 0 0 22px rgba(74, 222, 128, 0.62), 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 12px 14px;
+    }
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .header-logo {
+        width: 68px;
+        height: 68px;
+    }
+    .header-title-row h1 {
+        font-size: 1.12rem;
+    }
+    .header-bg-tricolor {
+        display: none;
+    }
 }
 
 
@@ -1432,19 +1526,21 @@ body {
 .header-caso-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #ffffff;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 0.76rem;
+    gap: 7px;
+    background: rgba(30, 64, 110, 0.48);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    backdrop-filter: blur(4px);
+    color: #f1f5f9;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 600;
-    margin-top: 4px;
-    max-width: 320px;
+    margin-top: 0;
+    max-width: 340px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .header-caso-pill i {
     color: #60a5fa;

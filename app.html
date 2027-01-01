@@ -12,44 +12,51 @@
 
     <!-- Header Principal -->
     <header class="app-header">
+        <div class="header-bg-tricolor" aria-hidden="true"></div>
         <div class="header-container">
-            <div class="header-brand">
-                <div class="header-badge">SICCP v2.0</div>
-                <div class="header-title">
-                    <h1>Sistema Integral de Contratación Por Consulta de Precios</h1>
-                    <p>Dirección General de Administración y Finanzas &bull; Lcdo. Carlos Bastidas &bull; Fundación "Dr. Carlos Escarrá Malavé"</p>
-                </div>
-                <div class="header-caso-pill" id="header-caso-pill" title="Caso actualmente en edición">
-                    <i class="fas fa-folder-open"></i>
-                    <span id="header-nombre-caso">Caso 007-2026</span>
-                </div>
-            </div>
+            <img src="assets/logo-siccp.png" alt="Logo Oficial SICCP" class="header-logo">
 
-            <div class="header-actions">
-                <button type="button" id="btn-abrir-casos" class="btn btn-outline" title="Ver, importar o cargar casos guardados en formato JSON">
-                    <i class="fas fa-folder"></i>
-                    <span>Casos Guardados</span>
-                </button>
-                <button type="button" id="btn-guardar-caso" class="btn btn-success" title="Descargar caso en formato JSON y registrar copia de respaldo">
-                    <i class="fas fa-save"></i>
-                    <span>Guardar Caso</span>
-                </button>
-                <button type="button" id="btn-new-licitacion" class="btn btn-outline" title="Iniciar un nuevo proceso de licitación en blanco">
-                    <i class="fas fa-file-plus"></i>
-                    <span>Nueva Licitación</span>
-                </button>
-                <button type="button" id="btn-reset-default" class="btn btn-outline" title="Restaurar datos oficiales del caso de referencia (Requisición 007-2026)">
-                    <i class="fas fa-history"></i>
-                    <span>Caso Referencia</span>
-                </button>
-                <a href="admin.html" id="btn-admin-panel" class="btn btn-outline" style="display: none; text-decoration: none;" title="Abrir Panel de Superusuario">
-                    <i class="fas fa-user-shield"></i>
-                    <span>Admin</span>
-                </a>
-                <button type="button" id="btn-logout" class="btn btn-outline" title="Cerrar sesión de forma segura">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span id="header-user-label">Salir</span>
-                </button>
+            <div class="header-main">
+                <div class="header-badge-row">
+                    <span class="header-badge">SICCP V2.0</span>
+                </div>
+
+                <div class="header-title-row">
+                    <h1>Sistema Integral de Contratación Por Consulta de Precios</h1>
+                    <div class="header-caso-pill" id="header-caso-pill" title="Caso actualmente en edición">
+                        <i class="fas fa-folder"></i>
+                        <span id="header-nombre-caso">Caso 007-2026</span>
+                    </div>
+                </div>
+
+                <p class="header-subtitle">Dirección General de Administración y Finanzas &bull; Lcdo. Carlos Bastidas &bull; Fundación "Dr. Carlos Escarrá Malavé"</p>
+
+                <div class="header-actions">
+                    <button type="button" id="btn-abrir-casos" class="btn btn-outline" title="Ver, importar o cargar casos guardados en formato JSON">
+                        <i class="fas fa-folder"></i>
+                        <span>Casos Guardados</span>
+                    </button>
+                    <button type="button" id="btn-guardar-caso" class="btn btn-success" title="Descargar caso en formato JSON y registrar copia de respaldo">
+                        <i class="fas fa-lock"></i>
+                        <span>Guardar Caso</span>
+                    </button>
+                    <button type="button" id="btn-new-licitacion" class="btn btn-outline" title="Iniciar un nuevo proceso de licitación en blanco">
+                        <i class="fas fa-file-plus"></i>
+                        <span>Nueva Licitación</span>
+                    </button>
+                    <button type="button" id="btn-reset-default" class="btn btn-outline" title="Restaurar datos oficiales del caso de referencia (Requisición 007-2026)">
+                        <i class="fas fa-history"></i>
+                        <span>Caso Referencia</span>
+                    </button>
+                    <a href="admin.html" id="btn-admin-panel" class="btn btn-outline" style="display: none; text-decoration: none;" title="Abrir Panel de Superusuario">
+                        <i class="fas fa-user"></i>
+                        <span>Admin</span>
+                    </a>
+                    <button type="button" id="btn-logout" class="btn btn-outline" title="Cerrar sesión de forma segura">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span id="header-user-label">Salir</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
